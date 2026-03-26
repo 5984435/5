@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You Don't Have a Willpower Problem. You Have a Map Problem. — Julian Locke</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1208;
+      --warm-mid: #5c4a2a;
+      --accent: #c8622a;
+      --accent-light: #f0e0d0;
+      --paper: #faf7f2;
+      --rule: #e0d8cc;
+      --serif: 'Playfair Display', Georgia, serif;
+      --body: 'Source Serif 4', Georgia, serif;
+      --mono: 'DM Mono', monospace;
+    }
+
+    html { background: var(--paper); }
+
+    body {
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.8;
+      font-size: 18px;
+      font-weight: 300;
+    }
+
+    /* === TOP BAR === */
+    .topbar {
+      border-bottom: 1px solid var(--rule);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      background: var(--paper);
+      z-index: 100;
+    }
+    .topbar-pub {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+    }
+    .topbar-dot { color: var(--rule); }
+    .topbar-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .topbar-read {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--warm-mid);
+    }
+
+    /* === HERO === */
+    .hero {
+      max-width: 760px;
+      margin: 72px auto 0;
+      padding: 0 32px;
+    }
+    .tag-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      padding: 3px 10px;
+      margin-bottom: 32px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      margin-bottom: 24px;
+    }
+    .subtitle {
+      font-size: 1.18rem;
+      color: var(--warm-mid);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      padding-left: 20px;
+      padding-bottom: 40px;
+      border-left: 3px solid var(--accent);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* === CONTENT === */
+    .content {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 32px 120px;
+    }
+    .content p {
+      margin-bottom: 22px;
+    }
+    .content strong {
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .content em {
+      font-style: italic;
+    }
+
+    /* === SECTION HEADERS === */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin: 56px 0 28px;
+    }
+    .section-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* === PULL QUOTE === */
+    .pull-quote {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      padding: 28px 36px;
+      margin: 40px 0;
+      border-radius: 0 2px 2px 0;
+    }
+    .pull-quote p {
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .pull-quote cite {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+      font-style: normal;
+    }
+
+    /* === CALLOUT BOX === */
+    .callout {
+      background: var(--ink);
+      color: var(--accent-light);
+      padding: 28px 36px;
+      border-radius: 2px;
+      margin: 40px 0;
+    }
+    .callout-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .callout p {
+      font-size: .95rem;
+      line-height: 1.75;
+      color: #d0c4b4;
+      margin-bottom: 10px;
+    }
+    .callout strong {
+      color: #f0e0d0;
+      font-weight: 400;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+
+    /* === ARTICLE IMAGE === */
+    .article-img {
+      margin: 40px 0;
+      text-align: center;
+    }
+    .article-img img {
+      max-width: 100%;
+      border-radius: 2px;
+    }
+    .article-img figcaption {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .08em;
+      color: var(--warm-mid);
+      margin-top: 12px;
+      text-transform: uppercase;
+    }
+
+    /* === CTA === */
+    .cta-wrapper {
+      background: var(--ink);
+      padding: 72px 32px;
+      margin-top: 0;
+    }
+    .cta-inner {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .cta-eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .cta-eyebrow span {
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+    .cta-heading {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 700;
+      color: #faf7f2;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      letter-spacing: -.01em;
+    }
+    .cta-heading em {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .cta-body {
+      font-family: var(--body);
+      font-size: .98rem;
+      font-weight: 300;
+      color: #b8a898;
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+    .cta-bullets {
+      list-style: none;
+      margin-bottom: 36px;
+    }
+    .cta-bullets li {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: .05em;
+      color: #d0c4b4;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .cta-bullets li::before {
+      content: '→';
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .cta-form { margin-bottom: 16px; }
+    .seva-fields.formkit-fields {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 12px;
+      width: 100%;
+    }
+    .formkit-field { flex: 1 1 auto; }
+    .formkit-input {
+      width: 100%;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 2px;
+      padding: 14px 18px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #faf7f2;
+      outline: none;
+    }
+    .formkit-input::placeholder { color: #6b5a4a; opacity: 1; }
+    .formkit-input:focus { border-color: var(--accent); }
+    .formkit-submit {
+      flex: 0 0 auto;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .2s;
+      padding: 14px 28px;
+    }
+    .formkit-submit:hover { background: #a84e1e; }
+    .cta-disclaimer {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .06em;
+      color: #6b5a4a;
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+    .cta-disclaimer strong {
+      color: #a0907e;
+      font-weight: 500;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 600px) {
+      .hero { padding: 0 20px; margin-top: 48px; }
+      .content { padding: 0 20px 80px; }
+      h1 { font-size: 1.8rem; }
+      .topbar { padding: 12px 20px; }
+      .pull-quote { padding: 20px 22px; }
+      .callout { padding: 20px 22px; }
+      .seva-fields.formkit-fields { flex-wrap: wrap; }
+      .cta-wrapper { padding: 48px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span class="topbar-pub">Julian Locke</span>
+    <span class="topbar-dot">·</span>
+    <span class="topbar-tag">Performance</span>
+    <span class="topbar-read">7 min read</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="tag-pill">Performance · Mindset</div>
+    <h1>You Don't Have a Willpower Problem. You Have a Map Problem.</h1>
+    <p class="subtitle">A $1.5 billion entrepreneur's framework that explains why you keep quitting — and the dopamine hack that ends the cycle for good.</p>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <p>You've quit before. You'll probably quit again. Not because you're weak — because nobody showed you where the road actually goes.</p>
+
+    <p>I burned through four different side hustles in college. Arbitrage. Blogging. Day trading. Stock flipping. At my absolute peak, I was earning roughly ¥50 per hour. I'd open Instagram and see posts screaming "¥100,000 a month from your phone in 10 minutes a day" and actually believe them. I wasn't an idiot — I just had zero map. No idea what was coming next. So when it arrived, I thought it meant I'd failed.</p>
+
+    <p>It didn't. It meant I was exactly on schedule.</p>
+
+    <!-- ILLUSTRATION 1: Hero — lone figure at crossroads -->
+    <figure class="article-img">
+      <img src="img-1.png" alt="Lone figure standing at a misty crossroads at night" />
+      <figcaption>Every new venture starts here. You just don't know the road yet.</figcaption>
+    </figure>
+
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>The Map You Were Never Given</h2>
+    </div>
+
+    <p>Alex Hormozi is 32 years old. He opened his first gym at 23. Scaled to 6 locations in 3 years. Then licensed that gym model to over 5,000 facilities worldwide. As of 2023, he generates $300 million per year across 16 companies. Net worth: approximately $1.5 billion. There are plenty of billionaires, but 32-year-olds clearing $1.5 billion are a different species entirely.</p>
+
+    <p>Hormozi doesn't talk about hustle culture. He maps mechanics. And one of those mechanics is a 6-stage sequence that <em>every single person</em> passes through when they attempt something new. Fail to understand this sequence, and you'll loop through it forever. Understand it, and you know exactly where you are — and what's supposed to come next.</p>
+
+    <div class="callout">
+      <div class="callout-label">The 6 Stages</div>
+      <p><strong>Stage 1:</strong> Unfounded Hope — you start with pure fantasy, no data on the difficulty ahead.</p>
+      <p><strong>Stage 2:</strong> Information Despair — reality reveals the full scope of what you don't know.</p>
+      <p><strong>Stage 3:</strong> Rock Bottom — zero results, months of grinding, maximum gap between effort and outcome.</p>
+      <p><strong>Stage 4:</strong> Failure — 99.9% quit here and rationalize it as a smart decision.</p>
+      <p><strong>Stage 5:</strong> Grounded Hope — one breakthrough changes everything. Confidence based on data, not fantasy.</p>
+      <p><strong>Stage 6:</strong> Achievement — the outcome you started for. Now it's inevitable.</p>
+    </div>
+
+    <p>That's the whole damn thing. The entire structure of success and failure in six steps. The reason it matters: nobody taught you this. School taught you that failure means you lacked talent. It didn't teach you that the bottom is <em>part of the road</em>.</p>
+
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>The Lie That Launches You</h2>
+    </div>
+
+    <p>You decide you want to make ¥100,000 a month through social media. You've seen the posts — "Instagram, 5 minutes a day," "AI on YouTube, six figures," the whole rotating carousel of digital salvation. You don't know yet how hard it is. Your hope has no anchor. Just a clean, floating fantasy. That's Stage 1: Unfounded Hope.</p>
+
+    <p>Then you actually start. Stage 2 hits like a wall.</p>
+
+    <p>To make an Instagram post that doesn't look amateur, you need design skills. To sell something, you need a conversion funnel — front end, back end, concepts you've never encountered. You need to build an audience in an era when 50 million creators are competing for the same attention. You see the full scope of what you don't know. Despair from Information. It's brutal. It's also supposed to happen.</p>
+
+    <p>The influencers who appear to have succeeded overnight? Look closer. Every single one either had a previous account where they'd already built the skill, or they were already operating at the top of their industry — just not publicly. The grind was real. They just hid it before starting the new account. That erasure of context is what creates your Stage 1 delusion. It's manufactured, and it works on everyone.</p>
+
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Where 99.9% Go to Die</h2>
+    </div>
+
+    <p>You push through the information flood and start publishing. Nothing happens. You spend 2 hours on a video. Zero views. You spend the next 3 months in this state — no traction, no money, no signal that any of it is working. That's Stage 3: Rock Bottom.</p>
+
+    <p>This is the crossroads. And 99.9% take the wrong exit.</p>
+
+    <p>They quit. Then they rationalize. "It wasn't for me." "I didn't have enough time." "The algorithm is rigged for people who already have audiences." Stage 4 is Failure — not because they ran out of ability, but because they ran out of map. They thought the bottom meant the road had ended. It didn't. It meant they were 20 meters from the breakthrough.</p>
+
+    <!-- ILLUSTRATION 2: The endless loop trap -->
+    <figure class="article-img">
+      <img src="img-2.png" alt="Person trapped in an endless circular stone loop" />
+      <figcaption>The loop that destroys 99% — always starting, never arriving</figcaption>
+    </figure>
+
+    <p>The real tragedy is the loop itself. Unfounded Hope → Despair → Rock Bottom → Quit → find a new thing → Unfounded Hope again. This was my life for two full years in college. Four different side hustles. Same structure, same outcome, same rationalization. I was thorough about my failure. I tried everything once and nothing twice.</p>
+
+    <blockquote class="pull-quote">
+      <p>"The bottom isn't a dead end. It's a toll booth. Most people see the cost and turn around."</p>
+      <cite>— Julian Locke</cite>
+    </blockquote>
+
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>The Divergence Point</h2>
+    </div>
+
+    <p>Hormozi is explicit about Stage 3. This is where winners and losers separate. Not because winners are tougher — because they know what's happening. They've seen the map.</p>
+
+    <p>When I finally committed to TikTok and cut everything else — Instagram, X, YouTube — I hit the same bottom. Hours of content, hundreds of views. A single video cost me an entire afternoon and earned me nothing. But something had changed: I wasn't distributing effort across four platforms. I had one target. One focus. Complete commitment.</p>
+
+    <p>Hormozi calls it single-point penetration. Don't spread attention. Drive it into one channel until something cracks open. Multitasking doesn't distribute your effort equally — it destroys it. Four platforms at 25% each is not the same as one platform at 100%. It's arithmetically worse than that, because switching costs are real and compounding progress requires continuity.</p>
+
+    <p>For me, the crack happened on a video about flow states. I had under 1,000 followers. That video hit 500,000 views in a single day. Thousands of new followers before I went to sleep. Not because I was better than everyone around me. Because I hadn't quit at Stage 3.</p>
+
+    <!-- ILLUSTRATION 3: Breakthrough — light through the wall -->
+    <figure class="article-img">
+      <img src="img-3.png" alt="Brilliant crack of light breaking through a dark stone wall" />
+      <figcaption>Stage 5 — grounded hope. One crack changes everything.</figcaption>
+    </figure>
+
+    <p>I eventually grew to over 100,000 TikTok followers, then made the same bet on YouTube. Same 6-stage sequence from the beginning. New platform, same structure. I publicly committed to 10,000 subscribers within 6 months, then watched the counter move by 50 people a day. Rock bottom again. But I cut every other work obligation. Full commitment to YouTube. The result: more than 2x my stated goal within the year.</p>
+
+    <p>Stage 5 — Grounded Hope — is different from Stage 1 in one critical way. Stage 1 is fantasy: "I think I could probably do this." Stage 5 is evidence: "I have already done the thing that proves I can do this." That's not a semantic difference. It's the difference between confidence and certainty. When certainty replaces hope, Stage 6 — Achievement — is just math.</p>
+
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2>The Dopamine Hack Nobody Explains</h2>
+    </div>
+
+    <p>Here's why some people survive Stage 3 and others don't. It isn't willpower. Willpower is measurably finite — psychology research has been consistent on this for decades. Anyone relying on willpower to push through months of zero results is fighting the wrong battle with the wrong weapon.</p>
+
+    <p>The people who get through are running on dopamine.</p>
+
+    <!-- ILLUSTRATION 4: Neural dopamine web -->
+    <figure class="article-img">
+      <img src="img-4.png" alt="Abstract neural network with glowing amber nodes in dark space" />
+      <figcaption>Dopamine isn't a reward. It's a structural advantage.</figcaption>
+    </figure>
+
+    <p>Dopamine is your brain's motivation signal. Gamblers don't quit because dopamine fires when they win. Gamers play for 12 straight hours for the same reason. Bodybuilders treat grueling workouts as pleasure because repetition has wired pain to the reward signal — they're not tougher, their brain chemistry has been restructured by habit. The mechanism doesn't care whether the activity is good or bad for you. It just fires when the wiring says fire.</p>
+
+    <p>The question isn't whether you can force yourself through the hard months. The question is whether what you're doing is <em>already wired to your dopamine response</em>.</p>
+
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <h2>Find What You Do for Free</h2>
+    </div>
+
+    <p>This sounds obvious. Almost nobody does it.</p>
+
+    <p>Before you pick your next venture, run this one test: What do you do without anyone asking? What can you sustain for 8 hours without feeling like time was wasted? Not what you "like" — what you do <em>naturally, repeatedly, without external reward</em>.</p>
+
+    <p>"Like" is fragile. I've watched people join gaming companies because they loved games, then learn to hate games after 18 months of production realities — bugs, crunch, stakeholder politics. The "liking" was just the highlight reel. The full job revealed the ugly middle. When that happened, the external motivation collapsed and they had nothing structural underneath it.</p>
+
+    <p>"Natural and unstoppable" is different. That's not preference — that's dopamine already embedded at the neurological level. When I write, I don't need motivation. I need to be forced to stop. The "hard parts" of content creation for me are positive-hard: how do I make this clearer, not whether I want to keep going. For someone else, writing is straight torture. For them, maybe it's building systems. Maybe precision work. Maybe direct conversation. That's for you to identify, not me.</p>
+
+    <p>One more warning: don't start something because it's "profitable" or "practical" or because your parents said you should. External motivations collapse the moment the income doesn't materialize — and in Stage 3, income <em>never</em> materializes. The emotional math becomes "this is painful AND I'm getting nothing from it." That's a losing equation for 100% of people. The only viable alternative is "this is painful AND I'm getting something from it that isn't money." Find that thing. Build toward the intersection where that thing meets what the market pays for.</p>
+
+    <p>Then run the 6 stages again. But this time with the right fuel in the engine.</p>
+
+    <div class="section-head">
+      <span class="section-num">07</span>
+      <h2>Where You Are Right Now</h2>
+    </div>
+
+    <p>You're somewhere in these 6 stages. Maybe Stage 1 — everything still looks clean and possible. Maybe Stage 3 — grinding with nothing to show, wondering whether you're an idiot for continuing.</p>
+
+    <p>You're not an idiot. You're at the toll booth.</p>
+
+    <p>Hormozi built $300 million per year in annual revenue across 16 companies starting from a single gym at 23. He passed through the same 6 stages every time he started something new. So did every person you've looked at and envied. The sequence isn't a punishment — it's the road. The only question is whether you knew it was the road before you started walking.</p>
+
+    <p>Now you do.</p>
+
+    <p>If what you're doing is already wired to dopamine — something you do naturally, for free, without anyone asking — stay. Collapse your attention to one thing. Don't move until Stage 5 breaks open. If it's not — stop. Don't muscle through 18 months of zero chemical reward. Find the intersection of what your brain already fires for and what the world will pay for.</p>
+
+    <p>Stop asking "can I make money from this." Start asking: <strong>can I do this for 18 months with nothing to show and still choose it tomorrow morning?</strong></p>
+
+    <p>If yes — you're done deliberating. Start now.</p>
+
+  </main>
+
+  <!-- NEWSLETTER CTA -->
+  <section class="cta-wrapper">
+    <div class="cta-inner">
+      <div class="cta-eyebrow"><span></span>Julian Locke · Private Newsletter</div>
+      <h2 class="cta-heading">What Medium Won't<br><em>Let Me Publish.</em></h2>
+      <p class="cta-body">
+        The ideas in this article are just the surface. I send one email with the kind of thinking that gets flagged, throttled, or quietly buried on every major platform. No algorithm. No editor. No filter.
+      </p>
+      <ul class="cta-bullets">
+        <li>How the world actually works — the mechanics they don't teach in school</li>
+        <li>The real psychology of money, power, and leverage</li>
+        <li>How to use your subconscious mind the way high-performers actually do it</li>
+        <li>The conversations that happen behind closed doors — and what to do with them</li>
+        <li>Moves that look counterintuitive from the outside, but compound quietly</li>
+      </ul>
+      <div class="cta-form" id="cta-form-wrap">
+        <div class="seva-fields">
+          <div class="formkit-field">
+            <input class="formkit-input" id="brevo-email-input" type="email" placeholder="your@email.com" required aria-label="Email Address" />
+          </div>
+          <button class="formkit-submit" id="brevo-submit-btn" type="button">Get Access</button>
+        </div>
+      </div>
+      <p class="cta-disclaimer">
+        <strong>Only register if you're serious about changing your life. Casual readers need not apply.</strong>
+      </p>
+    </div>
+  </section>
+
+  <script>
+  (function() {
+    var btn    = document.getElementById('brevo-submit-btn');
+    var input  = document.getElementById('brevo-email-input');
+    var wrap   = document.getElementById('cta-form-wrap');
+
+    if (!btn || !input) return;
+
+    btn.addEventListener('click', function() {
+      var email = input.value.trim();
+      if (!email || !input.checkValidity()) {
+        input.reportValidity();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Sending\u2026';
+
+      var formData = new FormData();
+      formData.append('EMAIL', email);
+      formData.append('email_address_check', '');
+      formData.append('locale', 'en');
+
+      fetch('https://fed3751b.sibforms.com/serve/MUIFACcwIB8ljAOF_HJ3nRb6_xUQclwKk8xpimBlsoH36ZoiNH76gKig7QFcdUvJiRnnm3VAvM_9n301ZdTJgNmxZRqhx0i24A3XgWLWChoRRpxb7dTln2W8m3GCQtN8Tl3l_Nn6-7J6yZYR1AODxCB5vAXA4-__EpcPhe1Hw8eg1pwCKDmSCht1j9mpjjU9-rDF-UWc9OMp_uzDVA==', {
+        method: 'POST',
+        body: formData,
+        mode: 'no-cors'
+      })
+      .then(function() {
+        wrap.innerHTML = [
+          '<div style="',
+          'background:rgba(200,98,42,.15);',
+          'border:1px solid #c8622a;',
+          'border-radius:2px;',
+          'padding:18px 28px;',
+          'font-family:var(--mono,monospace);',
+          'font-size:12px;',
+          'letter-spacing:.12em;',
+          'color:#ffffff;',
+          'text-align:center;',
+          'text-transform:uppercase;',
+          '">',
+          '\u2713\u2002 You\u2019re in. Please check your spam folder.',
+          '</div>'
+        ].join('');
+      });
+    });
+
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') btn.click();
+    });
+  })();
+  </script>
+
+</body>
+</html>
